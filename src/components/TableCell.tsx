@@ -1,4 +1,5 @@
 import React from "react";
+
 import { useTable } from "../hooks/useTable";
 
 import type { Cell } from "../types";
@@ -7,28 +8,34 @@ const TableCell: React.FC<{
   cell: Cell;
   rowIndex: number;
   cellIndex: number;
-  X: number;
   hoverSum: boolean;
   rowSum: number;
-}> = ({ cell, rowIndex, cellIndex, X, hoverSum, rowSum }) => {
-  const { incrementCell, setHoveredCell, nearestCells } = useTable();
+}> = ({ cell, rowIndex, cellIndex, hoverSum, rowSum }) => {
+  const { incrementCell, setHoveredCell, nearestCells, X } = useTable();
 
   const percent = ((cell.amount / rowSum) * 100).toFixed(0);
+
+  const handleClick = () => {
+    incrementCell(rowIndex, cellIndex);
+
+    setHoveredCell({ ...cell, amount: cell.amount + 1 }, X);
+  };
+
   const isNearest = nearestCells.has(cell.id);
 
   return (
     <td
-      className={`cell ${isNearest ? "nearest" : ""}`}
+      className="cell"
       style={{
         background: hoverSum
           ? `rgba(0, 150, 255, ${+percent / 100})`
           : isNearest
-          ? "rgba(255, 200, 0, 0.6)" // підсвітка
+          ? "rgba(0, 255, 100, 0.3)"
           : "transparent",
-        cursor: "pointer",
+        transition: "background 0.2s",
       }}
-      onClick={() => incrementCell(rowIndex, cellIndex)}
-      onMouseEnter={() => setHoveredCell(cell, X)}
+      onClick={handleClick}
+      onMouseEnter={() => setHoveredCell(cell, X)}  
       onMouseLeave={() => setHoveredCell(null, X)}
     >
       {hoverSum ? `${percent}%` : cell.amount}
@@ -36,4 +43,4 @@ const TableCell: React.FC<{
   );
 };
 
-export default TableCell;
+export default React.memo(TableCell);

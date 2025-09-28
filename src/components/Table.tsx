@@ -1,11 +1,14 @@
 import React from "react";
 
-import { percentile } from "../utils/percentile";
 import TableRow from "./TableRow";
+
 import { useTable } from "../hooks/useTable";
 
-const Table: React.FC<{ X: number }> = ({ X }) => {
-  const { matrix } = useTable();
+import { percentile } from "../utils/percentile";
+
+
+const Table: React.FC = () => {
+  const { matrix, X } = useTable();
 
   const cols = matrix[0]?.length || 0;
 
@@ -19,13 +22,16 @@ const Table: React.FC<{ X: number }> = ({ X }) => {
   return matrix.length === 0 ? (
     <p>Please create a table.</p>
   ) : (
-    <table className="data-table">
+    <div className="table-container">
+      <table className="data-table">
       <thead>
         <tr>
+          <th></th>
           {matrix[0]?.map((_, colIndex) => (
-            <th key={colIndex}>Column {colIndex + 1}</th>
+            <th key={colIndex}>Cell Value N= {colIndex + 1}</th>
           ))}
           <th>Sum</th>
+          <th>Remove Row</th>
         </tr>
       </thead>
       <tbody>
@@ -34,15 +40,18 @@ const Table: React.FC<{ X: number }> = ({ X }) => {
         ))}
 
         <tr className="percentile-row">
+          {cols > 0 && <td className="percentile sum-cell">60th percentile</td>}
           {columnPercentiles.map((val, j) => (
             <td key={j} className="percentile">
               {val.toFixed(1)}
             </td>
           ))}
-          {cols > 0 && <td className="percentile sum-cell">60%</td>}
+          <td></td>
+          <td className="hidden"></td>
         </tr>
       </tbody>
     </table>
+    </div>
   );
 };
 

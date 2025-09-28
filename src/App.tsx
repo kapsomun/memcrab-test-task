@@ -2,6 +2,7 @@ import React, { useState } from "react";
 
 import Table from "./components/Table";
 import Controls from "./components/Controls";
+
 import { TableProvider } from "./context/TableProvider";
 
 const App: React.FC = () => {
@@ -44,9 +45,9 @@ const App: React.FC = () => {
           </label>
         </div>
 
-        <TableProvider M={M} N={N}>
+        <TableProvider M={M} N={N} X={X}>
           <Controls />
-          <Table X={X} />
+          <Table />
         </TableProvider>
       </div>
     </div>
