@@ -49,8 +49,11 @@ export const TableProvider: React.FC<TableProviderProps> = ({
   }, [matrix, hoveredCell, updateNearestCells, X]);
 
   const createTable = () => setMatrix(generateMatrix(M, N));
-  const addRow = () => setMatrix((prev) => [...prev, generateMatrix(1, N)[0]]);
-  
+  const addRow = () =>
+  setMatrix(prev => {
+    const cols = prev[0]?.length || N; 
+    return [...prev, generateMatrix(1, cols)[0]];
+  });
   const removeRow = (rowIndex: number) =>
     setMatrix((prev) => prev.filter((_, i) => i !== rowIndex));
   
