@@ -27,8 +27,8 @@ A React application built with TypeScript and Vite that generates a dynamic matr
 1. **Clone the repository:**
 
 ```bash
-git clone https://github.com/kapsomun/memcrab-test-task.git
-cd memcrab-test-task
+git clone https://github.com/kapsomun/table-app.git
+cd table-app
 ```
 
 2. **Install dependencies:**
