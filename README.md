@@ -1,4 +1,4 @@
-# 🧪 Memcrab Test Task
+# 🧪 Table App
 
 A React application built with TypeScript and Vite that generates a dynamic matrix. Users can specify the number of rows (M), columns (N), and the number of nearest cells (X) to display. The table includes features like sorting, summing rows, and displaying percentile values.
 
